@@ -1,3 +1,4 @@
 *.md text eol=lf
 *.json text eol=lf
+*.mjs text eol=lf
 SKILL.md text eol=lf

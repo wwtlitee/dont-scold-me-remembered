@@ -226,6 +226,10 @@ flowchart TD
 dont-scold-me-remembered/
 ├── SKILL.md
 ├── README.md
+├── references/
+│   └── SKILL_TRIGGER_STABILITY.md
+├── scripts/
+│   └── check_skill_trigger_descriptions.mjs
 └── evals/
     ├── evals.json
     └── SELFTEST_REPORT.md
@@ -251,11 +255,11 @@ C:\Users\39215\.codex\skills\dont-scold-me-remembered
 
 | 项目 | 结果 |
 | :--- | :--- |
-| 静态检查 | 23/23 PASS |
-| 测试场景 | 14 条 |
+| 静态检查 | 26/26 PASS |
+| 测试场景 | 16 条 |
 | JSON 解析 | PASS |
 | UTF-8 无 BOM | PASS |
-| 发布判断 | READY_FOR_LOCAL_GLOBAL_INSTALL_V0_1 |
+| 发布判断 | READY_FOR_LOCAL_GLOBAL_INSTALL_V0_1_1 |
 
 覆盖分支：
 
@@ -273,6 +277,52 @@ C:\Users\39215\.codex\skills\dont-scold-me-remembered
 ```text
 dont-scold-me-remembered/evals/SELFTEST_REPORT.md
 ```
+
+## 触发不稳怎么办
+
+如果你发现“明明满足条件，但 Skill 没有稳定触发”，先分两层排查。
+
+### 1. 当前会话是否加载了这个 Skill
+
+刚复制到全局目录的 Skill，当前已打开会话不一定能看到。  
+如果系统 available skills 里没有它，它就不可能自动触发。
+
+处理方式：
+
+- 新开一个 Codex 会话
+- 或刷新/重启，让全局 Skill 重新加载
+
+### 2. description 是否足够像触发器
+
+Skill 自动触发主要看 `SKILL.md` frontmatter 里的 `description`。  
+正文 `## Trigger` 写得再详细，如果 description 太抽象，模型可能根本不会加载 Skill 正文。
+
+本仓库提供了一份触发稳定性指南：
+
+```text
+docs/SKILL_TRIGGER_STABILITY.md
+dont-scold-me-remembered/references/SKILL_TRIGGER_STABILITY.md
+```
+
+也提供了一个本地检查脚本：
+
+```bash
+node tools/check_skill_trigger_descriptions.mjs dont-scold-me-remembered
+```
+
+或者使用 Skill 自带脚本：
+
+```bash
+node dont-scold-me-remembered/scripts/check_skill_trigger_descriptions.mjs dont-scold-me-remembered
+```
+
+扫描全局 Skill：
+
+```bash
+node tools/check_skill_trigger_descriptions.mjs C:\Users\39215\.codex\skills
+```
+
+脚本会提示 description 是否太短、太长、缺少强触发语言、缺少真实用户短语，或者把触发条件藏在正文里。
 
 ## FAQ
 
@@ -311,3 +361,9 @@ Skill 关注的是失败信号，不是脏话本身。
 - 支持 pending 长时间不明确后退出。
 - 支持不保存辱骂原文。
 
+### v0.1.1
+
+- 强化 frontmatter `description`，把 `MUST use this skill` 和中文高频触发词前置。
+- 新增“为什么没有激活 / 我骂人了为什么没触发”触发失败自检路径。
+- 新增 `docs/SKILL_TRIGGER_STABILITY.md`，总结 Skill 条件触发稳定性规则。
+- 新增 `tools/check_skill_trigger_descriptions.mjs` 和 Skill 内置 `scripts/check_skill_trigger_descriptions.mjs`，可扫描 Skill description 是否具备稳定触发条件。

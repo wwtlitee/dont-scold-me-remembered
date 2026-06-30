@@ -1,6 +1,6 @@
 ---
 name: dont-scold-me-remembered
-description: Use this skill when the user shows anger, frustration, irritation, curses, angrily complains, says the assistant repeated a mistake, explicitly asks the assistant to remember a lesson/rule, says "以后别再", "这个要记", "写进规则", "别骂了别骂了", or indicates the assistant performed a wrong, unwanted, overreaching, or "mysterious" action. Any clear anger or frustration directed at the assistant should activate pending_failure even if the cause is not yet stated. Treat the complaint as a possible failure signal, wait until the actual mistake is clear, then distill the lesson into the project's agent rules. Update an existing similar rule instead of appending duplicates; if no project rule file exists, create AGENTS.md in the project root.
+description: MUST use this skill whenever the user is angry/frustrated at the assistant, curses, insults the assistant, says "你他妈", "傻逼", "有病", "气死", "无语", "为什么没有激活", "我骂人了", "别骂了别骂了", or asks why this skill/rule did not trigger. Any assistant-targeted anger activates pending_failure even when the cause is unclear. Use it when the user says the assistant repeated a mistake, overreached, ignored instructions, or asks to "记住", "写进规则", "以后别再", "加到 AGENTS". Wait for confirmed_failure before writing rules; update similar rules instead of duplicating; create project-root AGENTS.md if no rule file exists.
 ---
 
 # 别骂了我记住了
@@ -15,6 +15,7 @@ This skill exists because user anger is often a high-signal indicator that the a
 
 Use this skill when the user:
 
+- Asks why this skill did not trigger or says the trigger failed, such as "为什么没有激活别骂了我记住了技能", "我骂人了为什么没触发", "你为什么没进入 pending", or "这个规则怎么没生效".
 - Shows anger, frustration, irritation, impatience, or strong dissatisfaction toward the assistant, even without profanity.
 - Curses at the assistant or angrily complains about the assistant's behavior.
 - Says the assistant "又", "again", "not this again", "what are you doing", "别乱", "别自作主张", "别脑补", "你怎么", "不是说过了吗", or similar.
@@ -44,6 +45,8 @@ Treat these as possible failure signals, not as confirmed failure conclusions.
 The trigger does not require profanity. Clear anger/frustration toward the assistant or a calm but explicit request to remember a failure-derived rule is enough to use this skill.
 
 Emotion alone does not prove what rule should be written, but assistant-targeted anger, frustration, irritation, or profanity is always enough to enter `pending_failure`. If the user only shows anger and does not identify the failure, stop expanding actions and wait for clarification instead of inventing a rule.
+
+If the user complains that this skill failed to activate, treat that complaint itself as a trigger stability failure. Enter `pending_failure`, explain that the current conversation may not have loaded the global skill yet if it was installed after the session started, and then inspect the skill description before changing behavior.
 
 ## Non-Trigger Cases
 

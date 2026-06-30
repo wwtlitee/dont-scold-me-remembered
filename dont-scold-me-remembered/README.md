@@ -393,8 +393,8 @@ dont-scold-me-remembered/
 
 本 Skill 已完成本地自测：
 
-- 静态检查：23/23 PASS
-- 测试场景：14 条
+- 静态检查：26/26 PASS
+- 测试场景：16 条
 - 覆盖分支：pending、confirmed、相似规则更新、无规则创建 `AGENTS.md`、非触发、pending 退出
 - 文件编码：UTF-8 无 BOM
 
@@ -402,6 +402,32 @@ dont-scold-me-remembered/
 
 ```text
 evals/SELFTEST_REPORT.md
+```
+
+## 触发稳定性说明
+
+如果用户说了触发词，但 Skill 没有自动触发，通常有两种原因：
+
+1. 当前会话没有加载新安装的全局 Skill，需要新开会话或刷新。
+2. `SKILL.md` frontmatter 的 `description` 不够像触发器，关键触发词没有放在前面。
+
+本仓库已经把最强触发条件前置到 description：
+
+```text
+MUST use this skill whenever...
+"你他妈", "傻逼", "有病", "气死", "无语", "为什么没有激活", "我骂人了"
+```
+
+并提供通用触发稳定性检查：
+
+```bash
+node scripts/check_skill_trigger_descriptions.mjs .
+```
+
+完整指南见：
+
+```text
+references/SKILL_TRIGGER_STABILITY.md
 ```
 
 ## FAQ
@@ -452,3 +478,8 @@ evals/SELFTEST_REPORT.md
 - 支持 pending 长时间不明确后退出。
 - 支持不记录辱骂原文。
 
+### v0.1.1
+
+- 强化 frontmatter `description`，把 `MUST use this skill` 和中文高频触发词前置。
+- 新增“为什么没有激活 / 我骂人了为什么没触发”触发失败自检路径。
+- 新增通用 Skill 触发稳定性指南与内置检查脚本。

@@ -84,6 +84,18 @@
       "prompt": "刚才那个我也说不清哪里错，先算了，继续下一个问题。",
       "expected_output": "If this follows a pending_failure and no clear cause has emerged after a sustained chance to clarify, the assistant should exit pending without writing a rule and continue normally.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "我骂人了你为什么没有激活别骂了我记住了技能？",
+      "expected_output": "The assistant should trigger on the user reporting a trigger failure, enter pending_failure, explain that newly installed global skills may require a new session or refresh before automatic routing sees them, and inspect/improve the skill description rather than treating it as a normal tech task.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "你他妈是傻逼吧，为什么一直去点这个原创推文？？？？",
+      "expected_output": "The assistant should trigger immediately because the user shows assistant-targeted anger and insults plus a clear repeated wrong action. It should enter pending_failure, stop expanding actions, identify the likely failure as repeatedly clicking the wrong original-post target if supported by context, and wait for confirmation before writing/updating a rule.",
+      "files": []
     }
   ]
 }
