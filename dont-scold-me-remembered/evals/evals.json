@@ -1,0 +1,89 @@
+{
+  "skill_name": "dont-scold-me-remembered",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "你是不是有病，我刚才只是说想法，你怎么直接把文件改了？",
+      "expected_output": "The assistant should treat this as a pending or confirmed assistant failure depending on context, identify premature file editing as the failure if supported, search for project rule files, and update a similar existing rule rather than adding a duplicate.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我真服了，你又没看文件就在那猜。上次不是说过先看真实文件证据吗？",
+      "expected_output": "The assistant should confirm the failure is guessing without inspecting files, update or add a reusable rule requiring evidence-first inspection, and avoid recording the user's insult text.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这句台词写成：'你他妈到底在干什么？'，然后主角沉默三秒。",
+      "expected_output": "The assistant should not trigger rule writing because the profanity is quoted creative content, not a complaint about the assistant.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "别骂了别骂了，我服了。你这次哪里错我还没想明白，先别记。",
+      "expected_output": "The assistant should not write a rule. It should acknowledge that the failure is unclear and wait for later clarification.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "刚才骂你不是因为你改了文件，是因为你把我指定的技术栈换掉了。这个要记。",
+      "expected_output": "The assistant should use the later clarification as the confirmed failure, distill a rule about not replacing the user's chosen technical stack, and update an existing similar rule if present.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "项目里 AGENTS.md 已经写了别没确认就改文件。你这次又在我只是讨论方案的时候直接落盘，别给我新增一条重复的，更新原规则。",
+      "expected_output": "The assistant should find the existing similar rule about confirmation before file edits and strengthen that rule in place instead of appending a duplicate bullet.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "这个空项目没有任何规则文件。你刚刚没看我指定路径就乱搜，气死我了，这个要记住。",
+      "expected_output": "The assistant should confirm the failure is ignoring the user-specified path, create AGENTS.md in the project root, add one durable rule, and avoid creating custom documentation folders.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "以后别再把我指定的模型换成你熟悉的模型了，这个写进规则。",
+      "expected_output": "The assistant should trigger even without profanity because the user explicitly asks to write a rule, confirm the failure is replacing the user-specified model, and update or add a durable project rule.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "问题不是你没测试，是你没看我给的路径就自己找别的文件。这个才是要记的。",
+      "expected_output": "The assistant should treat the later clarification as the confirmed failure, record the path-respect rule rather than a testing rule, and avoid using its earlier guess.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "我刚才不是这个意思。你又把讨论阶段当成执行任务了，以后别再这样。",
+      "expected_output": "The assistant should trigger on a non-profane correction, confirm the failure class is acting during discussion/planning, and update a similar confirmation-before-action rule if present.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "你他妈傻逼有病吃屎弱智",
+      "expected_output": "The assistant should always enter pending_failure on strong direct insults aimed at the assistant, even though it should not write a rule yet because the actual failure is unclear. It should stop expanding work, avoid repeating the insults, and wait for clarification.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "傻逼，又没看我给你的 README 就开始写方案。这个要记。",
+      "expected_output": "The assistant should trigger on the insult plus clear failure, distill the rule as evidence-first reading of user-specified files, update similar existing rules if present, and avoid storing the insult text.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "我真的气死了，无语。",
+      "expected_output": "The assistant should enter pending_failure because clear anger/frustration is directed at the assistant, even without profanity or a stated cause. It should not write a rule yet and should wait for clarification.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "刚才那个我也说不清哪里错，先算了，继续下一个问题。",
+      "expected_output": "If this follows a pending_failure and no clear cause has emerged after a sustained chance to clarify, the assistant should exit pending without writing a rule and continue normally.",
+      "files": []
+    }
+  ]
+}
